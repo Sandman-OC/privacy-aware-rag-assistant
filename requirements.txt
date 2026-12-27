@@ -1,0 +1,7 @@
+# Semantic retrieval (CPU is sufficient for the small demonstration)
+numpy>=1.26,<3
+faiss-cpu>=1.8,<2
+sentence-transformers>=3,<6
+pypdf>=5,<7
+# Optional, only for explicitly enabled cloud generation
+openai>=1.50,<3

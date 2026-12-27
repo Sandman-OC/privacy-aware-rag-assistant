@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.local/
+private/
+*.faiss
+*.pkl
+*.pickle
+*.log
+*.pdf
+.pytest_cache/
