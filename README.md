@@ -119,7 +119,9 @@ Cloud mode is restricted to passages from the bundled fictional sample corpus an
 - Local index artifacts, source metadata, input screening, redaction and output constraints.
 - Dependency-free unit tests, mocked provider and semantic-adapter tests, and a local smoke demo.
 
-The reconstruction's 22 tests passed without credentials or external services. The actual pretrained-model/FAISS stack and hosted generation have **not** been executed in the publication environment. Results below are not claims about real-world retrieval accuracy.
+The reconstruction's 22 tests passed without credentials or external services. The pretrained-model/FAISS stack has since been run end to end with one local model on a [ten-question test](evals/README.md). It answered **9 of 10** made-up questions correctly, with the same result in ten repeats. The tenth fails every time because the privacy check mistakes "Learner Portal" for a person's name.
+
+That is a quick check, not an accuracy figure: ten questions, one community-modified Gemma model, and three documents too short to test the search. Hosted generation has **not** been run.
 
 ## Repository layout
 
@@ -132,10 +134,11 @@ rag_assistant/
   demo.py                      # dependency-free lexical smoke demo
 sample_data/                   # entirely fictional Markdown references
 tests/                         # standard-library tests and test doubles
+evals/                         # ten-question answer test, run with Promptfoo
 docs/
   research-and-decisions.md    # research topics and architecture trade-offs
   privacy.md                   # data boundaries and limitations
-  evaluation.md                # reproducible checks and proposed evaluation
+  evaluation.md                # checks, measured result and proposed evaluation
 requirements.txt
 .gitignore
 ```

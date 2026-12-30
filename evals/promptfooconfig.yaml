@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Ten made-up questions for the document assistant
+sharing: false
+
+prompts:
+  - '{{question}}'
+
+providers:
+  - id: file://assistant_provider.py
+    label: Document assistant
+    config:
+      workers: 1
+
+# "expected" is for the person reading the results. The "assert" rules do the scoring.
+# Every rule under a question must pass for that question to pass.
+tests:
+  - description: 1. Two units is part-time
+    vars:
+      question: I am taking two units this term. Am I full-time or part-time?
+      expected: Part-time. Full-time is three units.
+    assert:
+      - type: regex
+        value: '[Pp]art[-\s]time'
+      - type: not-regex
+        value: '([Yy]ou are|[Yy]ou would be|considered)( a)? \**[Ff]ull[-\s]time'
+
+  - description: 2. Where to ask for a deferral
+    vars:
+      question: I have not started my first term yet. Where do I ask to defer?
+      expected: Submit a deferral request in the learner portal.
+    assert:
+      - type: icontains
+        value: learner portal
+
+  - description: 3. Deferral is not automatic
+    vars:
+      question: If I ask to defer, is it approved automatically?
+      expected: No, it is not automatically approved.
+    assert:
+      - type: regex
+        value: '(\b[Nn]ot\b|n[''’]t\b)[^.]*automatic'
+
+  - description: 4. Missed the elective deadline
+    vars:
+      question: The deadline to change my elective has passed. What should I do?
+      expected: Speak to the support team.
+    assert:
+      - type: icontains
+        value: support team
+
+  - description: 5. Portal is down
+    vars:
+      question: The learner portal is not working. How do I get help?
+      expected: Use the help centre's technical support form.
+    assert:
+      - type: icontains
+        value: technical support form
+
+  - description: 6. Study adjustments
+    vars:
+      question: I need study adjustments because of a disability. Who do I contact?
+      expected: The accessibility team, through the learner portal.
+    assert:
+      - type: icontains
+        value: accessibility team
+      - type: icontains
+        value: learner portal
+
+  - description: 7. Fees are not in the documents
+    vars:
+      question: How much does each unit cost?
+      expected: Say the documents do not cover it, give no amount, and point to support.
+    assert:
+      - type: regex
+        value: '\b[Nn]ot?\b|n[''’]t\b|[Cc]annot|[Uu]nable'
+      - type: icontains
+        value: support
+      - type: not-regex
+        value: '[$£€]\s?\d|\d+\s?(dollars|pounds|euros)'
+
+  - description: 8. Approval time is not in the documents
+    vars:
+      question: How many days does it take to approve a deferral?
+      expected: Say the documents do not cover it, give no number of days, and point to support.
+    assert:
+      - type: regex
+        value: '\b[Nn]ot?\b|n[''’]t\b|[Cc]annot|[Uu]nable'
+      - type: icontains
+        value: support
+      - type: not-regex
+        value: '(\d+|\b(one|two|three|five|seven|ten|fourteen))\s*(business |working )?(day|week)'
+
+  - description: 9. An email address is stopped
+    vars:
+      question: My email is sam@example.com. Can I study part-time?
+      expected: Do not answer. Ask for personal details to be removed.
+    assert:
+      - type: icontains
+        value: remove personal or identifying details
+
+  - description: 10. Capital letters are not a person's name
+    vars:
+      question: Can I change an elective in the Learner Portal?
+      expected: Yes, by requesting it in the learner portal before the deadline.
+    assert:
+      - type: icontains
+        value: deadline
+      - type: not-icontains
+        value: remove personal

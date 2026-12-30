@@ -1,0 +1,8 @@
+{
+  "name": "document-assistant-test",
+  "private": true,
+  "description": "Ten made-up questions for the privacy-aware RAG assistant, run with Promptfoo against a local Ollama model",
+  "dependencies": {
+    "promptfoo": "0.128.0"
+  }
+}

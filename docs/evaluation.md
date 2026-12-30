@@ -11,7 +11,21 @@ Run `python -m unittest discover -s tests -v` on a clean checkout. The 22 tests 
 
 No external model, hosted service, real user information or cloud charge is involved in those checks. Run `python -m rag_assistant.demo "How do I request deferral?"` to inspect a fictional reference; `python -m rag_assistant.demo "galaxy telescope"` demonstrates the no-match path.
 
-The actual model downloads, FAISS numeric behaviour, model-based retrieval quality, local LLM latency and hosted responses were not measured in the public reconstruction environment. Mocked checks do not establish retrieval or generation accuracy.
+Mocked checks do not establish retrieval or generation accuracy.
+
+## Ten-question answer test
+
+The [Promptfoo test](../evals/README.md) sends ten made-up questions through the real stack: the privacy check, the pretrained search models, FAISS and a local Ollama model.
+
+| Measure | Result |
+| --- | --- |
+| Questions passed | 9 of 10 |
+| Ten repeats of each question | Questions 1 to 9 passed every time; question 10 failed every time |
+| Model | `gemma4-26b-heretic`, a community-modified Gemma 4 26B altered to refuse fewer requests ([details](../evals/README.md#the-model-used)) |
+
+Question 10 is a false positive in the privacy check: it reads "Learner Portal" as a person's name and blocks a harmless question.
+
+The result has narrow limits. Ten questions are too few for an accuracy figure, and only one model was tested. The three sample documents are so short that every passage reaches the model, so retrieval quality was not tested. Latency and hosted responses were not measured.
 
 ## Suggested next evaluation
 
