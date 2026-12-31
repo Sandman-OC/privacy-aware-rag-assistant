@@ -2,6 +2,6 @@
 numpy>=1.26,<3
 faiss-cpu>=1.8,<2
 sentence-transformers>=3,<6
-pypdf>=5,<7
+pypdf>=7.2.0,<8
 # Optional, only for explicitly enabled cloud generation
 openai>=1.50,<3
