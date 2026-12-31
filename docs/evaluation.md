@@ -2,7 +2,7 @@
 
 ## Demonstrated checks
 
-Run `python -m unittest discover -s tests -v` on a clean checkout. The 22 tests in the public reconstruction cover:
+Run `python -m unittest discover -s tests -v` on a clean checkout. The PDF test is skipped when pypdf is not installed. The 23 tests in the public reconstruction cover:
 
 - Chunk overlap, token offset slicing, invalid inputs, local document metadata and empty input.
 - Candidate filtering, 20-to-5 ranking, optional abstention threshold, context budgets and prompt roles.

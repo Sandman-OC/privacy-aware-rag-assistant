@@ -119,7 +119,7 @@ Cloud mode is restricted to passages from the bundled fictional sample corpus an
 - Local index artifacts, source metadata, input screening, redaction and output constraints.
 - Dependency-free unit tests, mocked provider and semantic-adapter tests, and a local smoke demo.
 
-The reconstruction's 22 tests passed without credentials or external services. The pretrained-model/FAISS stack has since been run end to end with one local model on a [ten-question test](evals/README.md). It answered **9 of 10** made-up questions correctly, with the same result in ten repeats. The tenth fails every time because the privacy check mistakes "Learner Portal" for a person's name.
+The reconstruction's 23 tests passed without credentials or external services; the PDF test is skipped when pypdf is not installed. The pretrained-model/FAISS stack has since been run end to end with one local model on a [ten-question test](evals/README.md). It answered **9 of 10** made-up questions correctly, with the same result in ten repeats. The tenth fails every time because the privacy check mistakes "Learner Portal" for a person's name.
 
 That is a quick check, not an accuracy figure: ten questions, one community-modified Gemma model, and three documents too short to test the search. Hosted generation has **not** been run.
 
